@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parteatout • Eat Out Smarter</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .hero-bg { 
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), 
+                  url('https://picsum.photos/id/1080/1920/1080') center/cover; 
+    }
+    .plate-icon {
+      transition: transform 0.3s ease;
+    }
+    .plate-icon:hover {
+      transform: scale(1.05) rotate(2deg);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Nav -->
+  <nav class="bg-white shadow-sm sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <!-- UPDATED: New plate-focused app icon -->
+        <img src="parteatout-icon.png" alt="Parteatout Logo" 
+             class="w-11 h-11 rounded-2xl object-contain plate-icon shadow-md">
+        <span class="text-2xl font-bold text-gray-900 tracking-tight">Parteatout</span>
+      </div>
+      <div class="hidden md:flex gap-8 text-gray-600 font-medium">
+        <a href="#how" class="hover:text-orange-600 transition">How it Works</a>
+        <a href="#restaurants" class="hover:text-orange-600 transition">For Restaurants</a>
+        <a href="#menu" class="hover:text-orange-600 transition">Menu Examples</a>
+      </div>
+      <div>
+        <button onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})" 
+                class="bg-orange-600 text-white px-6 py-3 rounded-2xl font-semibold hover:bg-orange-700 transition flex items-center gap-2">
+          <i class="fa-solid fa-utensils"></i>
+          <span>Join the Waitlist</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg text-white py-24 md:py-32">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <div class="flex justify-center mb-6">
+        <!-- NEW: Small plate icon accent in hero -->
+        <img src="parteatout-icon.png" alt="Plate Icon" 
+             class="w-20 h-20 rounded-3xl object-contain shadow-xl plate-icon">
+      </div>
+      <h1 class="text-6xl md:text-7xl font-bold mb-6 tracking-tighter">Do Your Part.<br>Lift Your Plate.</h1>
+      <p class="text-2xl md:text-3xl mb-10 max-w-2xl mx-auto">Order at the table with our app.<br>Pick up at the counter and save <span class="text-orange-400 font-bold">5-8%</span>.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <button onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})" 
+                class="bg-white text-gray-900 px-10 py-4 rounded-3xl text-xl font-semibold hover:bg-gray-100 transition flex items-center justify-center gap-3">
+          <span>I'm a Customer</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button onclick="document.getElementById('restaurants').scrollIntoView({behavior:'smooth'})" 
+                class="border-2 border-white text-white px-10 py-4 rounded-3xl text-xl font-semibold hover:bg-white/10 transition">
+          I'm a Restaurant
+        </button>
+      </div>
+      <p class="mt-6 text-sm opacity-75">The smarter way to eat out — everyone wins.</p>
+    </div>
+  </section>
+
+  <!-- How it Works -->
+  <section id="how" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-16">How Parteatout Works</h2>
+      <div class="grid md:grid-cols-2 gap-16">
+        <!-- Customer -->
+        <div>
+          <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fa-solid fa-user text-orange-600"></i> For Customers</h3>
+          <div class="space-y-10">
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">1</div>
+              <div><strong>Scan & Order at Your Table</strong><p class="text-gray-600">Open the app, browse the menu, and place your order.</p></div>
+            </div>
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">2</div>
+              <div><strong>Choose Smaller Portions or Slow-Movers</strong><p class="text-gray-600">Get 5-8% off select items the restaurant wants to move faster.</p></div>
+            </div>
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">3</div>
+              <div><strong>Lift Your Plate at the Counter</strong><p class="text-gray-600">Get notified when ready. Grab it yourself and enjoy the savings.</p></div>
+            </div>
+          </div>
+        </div>
+        <!-- Restaurant -->
+        <div id="restaurants">
+          <h3 class="text-2xl font-semibold mb-8 flex items-center gap-3"><i class="fa-solid fa-store text-orange-600"></i> For Restaurants</h3>
+          <div class="space-y-10">
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">1</div>
+              <div><strong>Reduce Labor Costs</strong><p class="text-gray-600">Fewer servers needed — customers pick up their own orders.</p></div>
+            </div>
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">2</div>
+              <div><strong>Move Slow Inventory</strong><p class="text-gray-600">Promote underperforming dishes and smaller portions at a discount.</p></div>
+            </div>
+            <div class="flex gap-6">
+              <div class="w-12 h-12 bg-orange-100 rounded-2xl flex items-center justify-center text-3xl flex-shrink-0">3</div>
+              <div><strong>Win-Win Pricing</strong><p class="text-gray-600">Attract more customers while protecting your full-service margins.</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="py-20 bg-gray-100">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-bold mb-12">A True Win-Win</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow-sm">
+          <div class="text-orange-600 text-5xl mb-4"><i class="fa-solid fa-piggy-bank"></i></div>
+          <h3 class="text-2xl font-semibold mb-2">Customers Save</h3>
+          <p class="text-5xl font-bold text-orange-600 mb-1">5-8%</p>
+          <p class="text-gray-600">On every Parteatout order.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm">
+          <div class="text-orange-600 text-5xl mb-4"><i class="fa-solid fa-users"></i></div>
+          <h3 class="text-2xl font-semibold mb-2">Restaurants Save</h3>
+          <p class="text-5xl font-bold text-orange-600 mb-1">Labor</p>
+          <p class="text-gray-600">Fewer table-service hours needed.</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm">
+          <div class="text-orange-600 text-5xl mb-4"><i class="fa-solid fa-handshake"></i></div>
+          <h3 class="text-2xl font-semibold mb-2">Everyone Wins</h3>
+          <p class="text-gray-600">Faster table turns • Better inventory use • Happier guests</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Examples -->
+  <section id="menu" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold text-center mb-16">Parteatout Menu Examples</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="border border-gray-200 rounded-3xl overflow-hidden">
+          <div class="h-56 bg-[url('https://picsum.photos/id/292/600/400')] bg-cover"></div>
+          <div class="p-6">
+            <p class="text-orange-600 font-medium">Smaller Portion • 7% off</p>
+            <h3 class="font-semibold text-xl mt-2">Classic Pasta Marinara</h3>
+            <p class="text-gray-600 text-sm mt-1">Regular $18 → Parteatout $16.75</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-3xl overflow-hidden">
+          <div class="h-56 bg-[url('https://picsum.photos/id/431/600/400')] bg-cover"></div>
+          <div class="p-6">
+            <p class="text-orange-600 font-medium">Slow Mover • 8% off</p>
+            <h3 class="font-semibold text-xl mt-2">Grilled Salmon (Half)</h3>
+            <p class="text-gray-600 text-sm mt-1">Regular $26 → Parteatout $23.90</p>
+          </div>
+        </div>
+        <div class="border border-gray-200 rounded-3xl overflow-hidden">
+          <div class="h-56 bg-[url('https://picsum.photos/id/201/600/400')] bg-cover"></div>
+          <div class="p-6">
+            <p class="text-orange-600 font-medium">Dessert Mini • 12% off</p>
+            <h3 class="font-semibold text-xl mt-2">Chocolate Lava Cake</h3>
+            <p class="text-gray-600 text-sm mt-1">Regular $12 → Parteatout $10.50</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist / CTA -->
+  <section id="waitlist" class="py-20 bg-orange-600 text-white">
+    <div class="max-w-2xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-6">Ready to Lift Your Plate?</h2>
+      <p class="text-xl mb-10">Join the waitlist — first customers and restaurants get priority access and launch perks.</p>
+      <form class="max-w-md mx-auto space-y-4" onsubmit="event.preventDefault(); alert('Thank you! We\'ll be in touch soon.');">
+        <input type="email" placeholder="Your email address" class="w-full px-6 py-4 rounded-2xl text-gray-900" required>
+        <select class="w-full px-6 py-4 rounded-2xl text-gray-900">
+          <option>I'm a Customer</option>
+          <option>I'm a Restaurant Owner / Manager</option>
+        </select>
+        <button type="submit" class="w-full bg-white text-orange-600 py-4 rounded-2xl font-bold text-xl hover:bg-gray-100 transition">Get Early Access</button>
+      </form>
+      <p class="mt-6 text-sm opacity-75">No spam. Just updates on launch.</p>
+    </div>
+  </section>
+
+  <footer class="bg-gray-900 text-white py-12">
+    <div class="max-w-6xl mx-auto px-6 text-center text-gray-400 text-sm">
+      <p>© 2026 Parteatout.com • Making eating out better for everyone</p>
+      <p class="mt-2">Questions? <a href="mailto:hello@parteatout.com" class="text-orange-400 hover:underline">hello@parteatout.com</a></p>
+    </div>
+  </footer>
+</body>
+</html>
