@@ -23,7 +23,7 @@
 
   <!-- Nav -->
   <nav class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex flex-wrap gap-3 justify-between items-center">
       <div class="flex items-center gap-3">
         <img src="workspaceartifactsparteatout-logo.png" alt="Parteatout Logo" class="w-11 h-11 rounded-2xl object-contain plate-icon shadow-md">
         <span class="text-2xl font-bold tracking-tight">Parteatout</span>
@@ -33,6 +33,7 @@
         <a href="#restaurants" class="hover:text-orange-600 transition">For Restaurants</a>
         <a href="#menu" class="hover:text-orange-600 transition">Menu Examples</a>
       </div>
+      <button id="language-toggle" type="button" class="border border-orange-600 text-orange-700 rounded-xl px-3 py-2 font-semibold" aria-label="Cambiar idioma / Change language">ES</button>
       <button onclick="document.getElementById('waitlist').scrollIntoView({behavior:'smooth'})"
               class="bg-orange-600 text-white px-6 py-3 rounded-2xl font-semibold hover:bg-orange-700 transition">
         Join the Waitlist
@@ -168,7 +169,7 @@
     <div class="max-w-2xl mx-auto px-6 text-center">
       <h2 class="text-5xl font-bold mb-6">Ready to Lift Your Plate?</h2>
       <p class="text-xl mb-10">Join the waitlist — first customers and restaurants get priority access and launch perks.</p>
-      <form class="max-w-md mx-auto space-y-4" onsubmit="event.preventDefault(); alert('Thank you! We\'ll be in touch soon.');">
+      <form class="max-w-md mx-auto space-y-4" onsubmit="event.preventDefault(); alert(document.documentElement.lang === 'es' ? '¡Gracias! Nos pondremos en contacto pronto.' : 'Thank you! We\'ll be in touch soon.');">
         <input type="email" placeholder="Your email address" class="w-full px-6 py-4 rounded-2xl text-gray-900" required>
         <select class="w-full px-6 py-4 rounded-2xl text-gray-900">
           <option>I'm a Customer</option>
@@ -185,5 +186,16 @@
     <p class="mt-2">Questions? <a href="mailto:hello@parteatout.com" class="text-orange-400 hover:underline">hello@parteatout.com</a></p>
   </footer>
 
+<script>
+const translations = new Map([["Parteatout • Eat Out Smarter","Parteatout • Come fuera y ahorra"],["How it Works","Cómo funciona"],["For Restaurants","Para restaurantes"],["Menu Examples","Ejemplos del menú"],["Join the Waitlist","Únete a la lista de espera"],["Do Your Part.","Pon de tu parte."],["Lift Your Plate.","Recoge tu plato."],["Order at the table with our app.","Pide desde tu mesa con nuestra app."],["Pick up at the counter and save","Recoge en el mostrador y ahorra"],["I'm a Customer","Soy cliente"],["I'm a Restaurant","Soy un restaurante"],["How Parteatout Works","Cómo funciona Parteatout"],["For Customers","Para clientes"],["Scan & Order at Your Table","Escanea y pide desde tu mesa"],["Open the app, browse the menu, and place your order.","Abre la app, consulta el menú y haz tu pedido."],["Choose Smaller Portions or Slow-Movers","Elige porciones pequeñas o platos de baja demanda"],["Get 5-8% off select items the restaurant wants to move faster.","Obtén un descuento del 5 al 8% en platos seleccionados."],["Lift Your Plate at the Counter","Recoge tu plato en el mostrador"],["Get notified when ready. Grab it yourself and enjoy the savings.","Recibe un aviso cuando esté listo. Recógelo y disfruta del ahorro."],["Reduce Labor Costs","Reduce los costos de personal"],["Fewer servers needed — customers pick up their own orders.","Se necesitan menos meseros: los clientes recogen sus pedidos."],["Move Slow Inventory","Da salida a productos de baja demanda"],["Promote underperforming dishes and smaller portions at a discount.","Promociona platos de baja demanda y porciones pequeñas con descuento."],["Win-Win Pricing","Precios que benefician a todos"],["Attract more customers while protecting your full-service margins.","Atrae más clientes y protege tus márgenes de servicio completo."],["A True Win-Win","Todos salen ganando"],["Customers Save","Los clientes ahorran"],["On every Parteatout order.","En cada pedido de Parteatout."],["Restaurants Save","Los restaurantes ahorran"],["Labor","Personal"],["Fewer table-service hours needed.","Menos horas de servicio a la mesa."],["Everyone Wins","Todos ganan"],["Faster table turns • Better inventory use • Happier guests","Mayor rotación de mesas • Mejor uso del inventario • Clientes más satisfechos"],["Parteatout Menu Examples","Ejemplos del menú de Parteatout"],["Smaller Portion • 7% off","Porción pequeña • 7% de descuento"],["Classic Pasta","Pasta clásica"],["Regular $18 → Parteatout $16.75","Precio normal $18 → Parteatout $16.75"],["Slow Mover • 8% off","Baja demanda • 8% de descuento"],["Seared Steak","Bistec sellado"],["Regular $32 → Parteatout $29.45","Precio normal $32 → Parteatout $29.45"],["Dessert Mini • 12% off","Postre pequeño • 12% de descuento"],["Chocolate Lava Cake","Pastel de chocolate fundido"],["Regular $12 → Parteatout $10.50","Precio normal $12 → Parteatout $10.50"],["Ready to Lift Your Plate?","¿Listo para recoger tu plato?"],["Join the waitlist — first customers and restaurants get priority access and launch perks.","Únete a la lista de espera: los primeros clientes y restaurantes tendrán acceso prioritario y beneficios de lanzamiento."],["Your email address","Tu correo electrónico"],["I'm a Restaurant Owner / Manager","Soy propietario o gerente de un restaurante"],["Get Early Access","Obtén acceso anticipado"],["No spam. Just updates on launch.","Sin correo no deseado. Solo novedades del lanzamiento."],["© 2026 Parteatout.com • Making eating out better for everyone","© 2026 Parteatout.com • Mejoramos la experiencia de comer fuera para todos"],["Questions?","¿Preguntas?"],["Parteatout Logo","Logotipo de Parteatout"],["Plate Icon","Icono de plato"]]);
+const nodes = [];
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){const n=walker.currentNode;const key=n.nodeValue.trim();if(translations.has(key))nodes.push([n,n.nodeValue,key]);}
+const attrs=[];document.querySelectorAll('[placeholder],[alt]').forEach(el=>{for(const a of ['placeholder','alt']){const v=el.getAttribute(a);if(translations.has(v))attrs.push([el,a,v]);}});
+const originalTitle=document.title;
+function setLanguage(lang){document.documentElement.lang=lang;for(const [n,original,key] of nodes)n.nodeValue=lang==='es'?original.replace(key,translations.get(key)):original;for(const [el,a,v] of attrs)el.setAttribute(a,lang==='es'?translations.get(v):v);document.title=lang==='es'?translations.get(originalTitle):originalTitle;const b=document.getElementById('language-toggle');b.textContent=lang==='es'?'EN':'ES';b.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');try{localStorage.setItem('parteatout-language',lang);}catch(e){}}
+let initial='en';try{initial=localStorage.getItem('parteatout-language')==='es'?'es':'en';}catch(e){}
+document.getElementById('language-toggle').addEventListener('click',()=>setLanguage(document.documentElement.lang==='es'?'en':'es'));setLanguage(initial);
+</script>
 </body>
 </html>
