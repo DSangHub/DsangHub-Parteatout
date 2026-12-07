@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Parteatout",
+  "short_name": "Parteatout",
+  "description": "Find local restaurant specials and save time.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#c2410c",
+  "icons": [
+    {
+      "src": "/workspaceartifactsparteatout-logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
