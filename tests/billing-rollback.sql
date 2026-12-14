@@ -1,0 +1,34 @@
+begin;
+select set_config('peo.owner',(select id::text from auth.users order by id limit 1),true);
+select set_config('peo.other',(select id::text from auth.users order by id offset 1 limit 1),true);
+set local role authenticated; select set_config('request.jwt.claim.sub',current_setting('peo.owner'),true);
+insert into public.parteatout_restaurants(owner_id,name,address,phone,zip,latitude,longitude) values(auth.uid(),'Rollback onboarding test','123 Test Road','5555555555','93701',36.7,-119.7);
+select set_config('peo.rid',(select id::text from public.parteatout_restaurants where owner_id=auth.uid() and name='Rollback onboarding test'),true);
+do $$begin if not exists(select 1 from public.parteatout_restaurants where id=current_setting('peo.rid')::uuid and account_number>=100001) then raise exception 'Account number missing';end if;end$$;
+insert into public.parteatout_menus(restaurant_id,provider,ordering_url) values(current_setting('peo.rid')::uuid,'Other','https://example.com/menu');
+insert into public.parteatout_specials(restaurant_id,title,description,original_price_cents,special_price_cents,expires_at) select current_setting('peo.rid')::uuid,'Test special '||g,'Rollback only',1000,900,now()+interval '85 days' from generate_series(1,9) g;
+select set_config('peo.special',(select id::text from public.parteatout_specials where restaurant_id=current_setting('peo.rid')::uuid and title='Test special 1'),true);
+select set_config('peo.free',(select id::text from public.parteatout_specials where restaurant_id=current_setting('peo.rid')::uuid and title='Test special 9'),true);
+reset role; set local role service_role;
+select public.parteatout_founding_activate(current_setting('peo.owner')::uuid,current_setting('peo.free')::uuid);
+select set_config('peo.checkout',(public.parteatout_reserve_checkout(current_setting('peo.owner')::uuid,current_setting('peo.rid')::uuid,current_setting('peo.special')::uuid,'monthly_five',true)->>'id'),true);
+do $$begin
+if public.parteatout_reserve_checkout(current_setting('peo.owner')::uuid,current_setting('peo.rid')::uuid,current_setting('peo.special')::uuid,'monthly_five',true)->>'id'<>current_setting('peo.checkout') then raise exception 'Reservation not idempotent';end if;
+begin perform public.parteatout_reserve_checkout(current_setting('peo.other')::uuid,current_setting('peo.rid')::uuid,current_setting('peo.special')::uuid,'monthly_five',true);raise exception 'Unauthorized owner accepted';exception when others then if sqlerrm<>'Restaurant not owned by you' then raise;end if;end;
+end$$;
+select public.parteatout_bind_checkout(current_setting('peo.checkout')::uuid,'cs_peo_rollback');
+select public.parteatout_billing_event('evt_peo_rollback_paid','invoice.paid',true,jsonb_build_object('action','paid','checkout_id',current_setting('peo.checkout'),'session_id','cs_peo_rollback','subscription_id','sub_peo_rollback','customer_id','cus_peo_rollback','subscription_state','active','plan','monthly_five','reference','stripe:invoice:in_peo_rollback','amount_cents',1495,'period_start',now()-interval '1 minute','period_end',now()+interval '30 days','payment_intents',jsonb_build_array('pi_peo_rollback')));
+do $$declare sid uuid; begin
+if not exists(select 1 from public.parteatout_publications where special_id=current_setting('peo.special')::uuid and published_until>now()) then raise exception 'Initial payment did not publish';end if;
+if public.parteatout_billing_event('evt_peo_rollback_paid','invoice.paid',true,'{}')<>'duplicate' then raise exception 'Duplicate webhook not detected';end if;
+for sid in select id from public.parteatout_specials where restaurant_id=current_setting('peo.rid')::uuid and title in ('Test special 2','Test special 3','Test special 4','Test special 5') loop perform public.parteatout_publish_paid(current_setting('peo.owner')::uuid,sid);end loop;
+sid:=(select id from public.parteatout_specials where restaurant_id=current_setting('peo.rid')::uuid and title='Test special 6');
+begin perform public.parteatout_publish_paid(current_setting('peo.owner')::uuid,sid);raise exception 'Sixth post permitted';exception when others then if sqlerrm<>'No paid advertising credits available' then raise;end if;end;
+end$$;
+select public.parteatout_billing_event('evt_peo_rollback_refund','charge.refunded',true,jsonb_build_object('action','risk','payment_intent','pi_peo_rollback'));
+do $$begin if exists(select 1 from public.parteatout_publications where special_id=current_setting('peo.special')::uuid and published_until>now()) then raise exception 'Refund did not revoke publication';end if;end$$;
+select set_config('peo.testcheckout',(public.parteatout_reserve_checkout(current_setting('peo.owner')::uuid,current_setting('peo.rid')::uuid,current_setting('peo.special')::uuid,'single',false)->>'id'),true);
+select public.parteatout_billing_event('evt_peo_rollback_test','checkout.session.completed',false,jsonb_build_object('action','paid','checkout_id',current_setting('peo.testcheckout'),'session_id','cs_test_rollback','plan','single','reference','stripe:session:cs_test_rollback','amount_cents',495,'period_start',now(),'period_end',now()+interval '7 days','payment_intents',jsonb_build_array('pi_test_rollback')));
+do $$begin if exists(select 1 from public.parteatout_billing_payments where reference='stripe:session:cs_test_rollback' and entitlement_id is not null) then raise exception 'Test payment granted live entitlement';end if;end$$;
+reset role;rollback;
+select 'PASS: registration account number, menu link, founding offer, checkout ownership, idempotency, auto-publication, five-post limit, refund revocation, sandbox isolation' as result;
