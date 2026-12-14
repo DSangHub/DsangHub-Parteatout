@@ -1,0 +1,2 @@
+'use strict';const b=require('../lib/parteatout-billing');
+module.exports=async(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).end();try{const u=await b.user(req),d=b.parse(req);if(!b.UUID.test(d.special_id))throw new b.HttpError(400,'Invalid special');const published=await b.rpc('parteatout_publish_paid',{p_user:u.id,p_special:d.special_id});return res.json({published_until:published})}catch(e){return b.sendError(res,e)}};
