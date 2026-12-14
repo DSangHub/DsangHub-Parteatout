@@ -1,7 +1,7 @@
 'use strict';
 const b=require('../lib/parteatout-billing');
 module.exports=async(req,res)=>{res.setHeader('Cache-Control','no-store');if(req.method!=='POST')return res.status(405).end();if(process.env.PARTEATOUT_PAYMENTS_ENABLED!=='true')return res.status(503).json({error:'Paid checkout is not enabled'});
-try{const live=b.mode(),u=await b.user(req),d=b.parse(req),plan=b.PLAN[d.plan];if(!plan||!Object.hasOwn(b.PLAN,d.plan)||!b.UUID.test(d.restaurant_id)||!b.UUID.test(d.special_id))throw new b.HttpError(400,'Invalid plan or special');
+try{const live=b.requireCheckoutConfig(),u=await b.user(req),d=b.parse(req),plan=b.PLAN[d.plan];if(!plan||!Object.hasOwn(b.PLAN,d.plan)||!b.UUID.test(d.restaurant_id)||!b.UUID.test(d.special_id))throw new b.HttpError(400,'Invalid plan or special');
 await b.accountCheck(live);
 const c=await b.rpc('parteatout_reserve_checkout',{p_user:u.id,p_restaurant:d.restaurant_id,p_special:d.special_id,p_plan:d.plan,p_live:live});
 let s;if(c.stripe_session_id){s=await b.stripe('checkout/sessions/'+encodeURIComponent(c.stripe_session_id));b.assertObjectMode(s,live);if(s.status==='expired'){await b.rpc('parteatout_billing_event',{p_event:'server:expired:'+s.id,p_type:'checkout.session.expired',p_live:live,p_payload:{action:'session',checkout_id:c.id,session_id:s.id,state:'expired'}});throw new b.HttpError(409,'Checkout expired. Please try again.')}if(s.status!=='open')throw new b.HttpError(409,'Payment is already processing. Check your dashboard.');}

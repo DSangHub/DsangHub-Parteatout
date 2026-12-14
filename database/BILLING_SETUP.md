@@ -4,13 +4,15 @@ BAP Consulting is the advertising merchant (live account acct_1CUeLLAHVk4mmSUG).
 ## Configuration
 Set sensitive environment variables on the Vercel project. Do not put keys in code or logs.
 - SUPABASE_URL=https://xceamvdvjnutaovqpsbr.supabase.co
-- SUPABASE_SECRET_KEY (server-only secret/service role)
+- SUPABASE_SECRET_KEY (server-only secret/service role), or the existing SUPABASE_SERVICE_ROLE_KEY alias
 - STRIPE_SECRET_KEY (restricted key, separate live and sandbox credentials)
 - PARTEATOUT_STRIPE_MODE=test for the isolated sandbox preview; live only after an end-to-end sandbox test and go-live approval.
 - PARTEATOUT_PAYMENTS_ENABLED=true only in the environment being tested or approved. Leaving it unset or false closes new Checkout creation. Existing webhooks continue reconciliation when mode and secrets are configured.
 - STRIPE_WEBHOOK_SECRET and optionally STRIPE_THIN_WEBHOOK_SECRET / STRIPE_SNAPSHOT_WEBHOOK_SECRET for separate Stripe destinations.
 - Optional STRIPE_PRICE_SINGLE, STRIPE_PRICE_MONTHLY_FIVE, STRIPE_PRICE_MONTHLY_UNLIMITED for existing matching USD catalog prices. Otherwise the server builds fixed, distinct plan price data. Recommended permanent catalog uses three distinct products and fixed price IDs.
 - Stripe account read (live account validation), Checkout Sessions read/write, PaymentIntents, Charges, Subscriptions, Invoices, Invoice Payments, Disputes, Early Fraud Warnings, Prices read and Customer Portal Sessions write. Restrict keys to necessary operations.
+
+Check `/api/billing-status` for non-secret configuration booleans (`activation`, `modeMatchesKey`, `database`, `webhook`) and key mode. Checkout requires all four checks. These checks do not prove credentials are valid or webhook deliveries have succeeded.
 
 ## Webhooks
 Configure https://www.parteatout.com/api/stripe-webhook in live Workbench only for live mode. Use an isolated preview URL and sandbox signing secret for test mode. Snapshot v1 event names, or their v1-prefixed thin event equivalents if supported by Workbench, are:
